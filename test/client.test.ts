@@ -33,7 +33,7 @@ const BUNDLE = join(ROOT, 'lib/client.js')
 /** Web Client 端上报的模块 id 与配置槽位的键：都是包名。 */
 const PACKAGE = '@he0119/dsh-tailnet-admin'
 /** 平台基线里的官方控件库（本仓库里只有替身）。 */
-const PRIMITIVES = '@deepseek-ai/dsh-client-ui-primitives'
+const PRIMITIVES = '@deepseek-ai/dsh-client-ui-primitives/client'
 /** 产物里允许出现的 require：平台基线模块。 */
 const BASELINE = ['react', 'react/jsx-runtime', PRIMITIVES]
 /** 配置页注册的槽位（插件列表里本插件那个包页）。 */

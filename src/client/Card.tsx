@@ -14,8 +14,8 @@
  * @module dsh-tailnet-admin/client/Card
  */
 
-import { Button, SettingsForm, Tag } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { SettingsFormActions, SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, SettingsForm, Tag } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { SettingsFormActions, SettingsFormLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
 
 import { FIELDS, type TailnetAdminCardState } from './form.ts'
 import { fallbackTranslate, type Translate } from './locales.ts'
