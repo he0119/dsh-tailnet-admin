@@ -87,3 +87,7 @@ When the plugin refuses someone it logs the real login name; copy that line.
 
 Building, testing, and local verification: [docs/development.md](docs/development.md). Implementation details:
 [docs/internals.md](docs/internals.md). Releases: [docs/releasing.md](docs/releasing.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
