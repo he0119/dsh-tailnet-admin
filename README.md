@@ -28,7 +28,7 @@
 
 ## 安装
 
-需要 Node `^22.19.0 || >=24.0.0` 与 DSH `0.2.3-alpha.3` 及以上。
+需要 Node `^24.22.3 || >=26.13.1` 与 DSH `0.2.3-alpha.3` 及以上。
 
 ```sh
 npx @deepseek-ai/dsh plugin --profile web add @he0119/dsh-tailnet-admin

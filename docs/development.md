@@ -18,7 +18,7 @@ Host 端 `lib/index.js`、Web Client 端 `lib/client.js`（经典脚本，`windo
 `src/client/` 要先构建再测。客户端那半侧的样式表在 `src/client/styles.css`，构建时被内联进产物 ——
 客户端模块系统没有旁挂 `.css` 的路由。
 
-包管理器是 pnpm，版本由 `package.json` 的 `packageManager` 钉在 `pnpm@12.6.0`，经 corepack 生效。
+包管理器是 pnpm，版本由 `package.json` 的 `packageManager` 钉在 `pnpm@12.23.0`，经 corepack 生效。
 两个与本仓库有关的坑：
 
 - **pnpm 12 读 `pnpm-workspace.yaml` 里的 camelCase 键**。写成 `node-linker` 会被忽略并打一条 WARN，
