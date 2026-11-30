@@ -93,6 +93,7 @@ pnpm install --frozen-lockfile
 pnpm test
 pnpm run typecheck
 pnpm run build
+pnpm run check:package
 ```
 
 - `lib/` 不进 git，由 `prepare` 构建；因此**改了 `package.json` 的 `main`/`exports`/`dsh.client` 就要跑一次
