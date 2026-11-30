@@ -21,19 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # pnpm 的版本不在 workflow 里写死：action-setup 读 package.json 的 packageManager，
-      # 与本地 corepack 用的是同一个版本。它必须排在 setup-node 前面——下面的 cache: pnpm 要靠它算 store 路径。
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v5
+      # 一行装好 pnpm 与 Node：pnpm 版本取自 package.json 的 packageManager，Node 钉在 engines 的下限。
+      # require-lockfile 让这一步本身就是 --frozen-lockfile 安装，不再单开一条 install。
+      - uses: pnpm/setup@v3
         with:
-          # 跟官方 DSH 的 engines 下限一致，确保插件不会无意中依赖更高版本的 Node。
-          node-version: 24.22.3
-          cache: pnpm
-      # 本仓库没有编译型依赖；安装带来 typescript、tsdown（它依赖的 rolldown 是预编译分发的平台绑定，
-      # 不在本机编译）与 @deepseek-ai/* 的类型声明。装完 pnpm 会跑 prepare，于是 lib/ 里的宿主单文件、
-      # Web Client 端的 lib/client.js 与逐模块声明在这时就位（客户端那组测试直接读产物，产物不在才跳过）。
-      # --frozen-lockfile：CI 只认仓库里那份 pnpm-lock.yaml，依赖漂移在这里就失败。
-      - run: pnpm install --frozen-lockfile
+          runtime: node@24.22.3
+          cache: true
+          require-lockfile: true
+      # 装完依赖会跑 prepare，于是 lib/ 里的宿主单文件、Web Client 端的 lib/client.js 与逐模块声明就在
+      # 这时候就位（客户端那组测试直接读产物，产物不在才跳过）。没有编译型依赖：tsdown 依赖的 rolldown
+      # 是预编译分发的平台绑定。
       # 单元测试全部离线：测试里没有网络、没有端口、没有真实 DSH 实例。
       - run: pnpm test
       - run: pnpm run typecheck
