@@ -30,21 +30,15 @@ authentication. Ordinary browser tabs are unaffected.
 
 ## Install
 
-Requires Node `^24.22.3 || >=26.13.1` and DSH `0.2.3-alpha.3` or newer.
+Requires DSH `0.2.3-alpha.3` or newer.
 
 ```sh
-npx @deepseek-ai/dsh plugin --profile web add @he0119/dsh-tailnet-admin
+npx @deepseek-ai/dsh@alpha plugin --profile web add @he0119/dsh-tailnet-admin
 ```
 
-Add the package to `dsh.profile.bundles`, or enable it under **Settings → Plugins**, then restart DSH:
+`web` is the profile name; use yours, then restart it (`npx @deepseek-ai/dsh@alpha web`).
 
-```json
-// ~/.dsh/profiles/web/package.json
-"dsh": { "profile": { "bundles": ["@he0119/dsh-tailnet-admin"] } }
-```
-
-Behind a reverse proxy or tailnet address, pass `--trusted-host <your domain>` to `dsh web`, or requests stop
-at the Host/Origin fence.
+Behind a reverse proxy or tailnet address, pass `--trusted-host <your domain>` when starting `web`, or requests stop at the Host/Origin fence.
 
 ## Settings
 
@@ -83,7 +77,7 @@ When the plugin refuses someone it logs the real login name; copy that line.
 
 | Symptom | Cause |
 | --- | --- |
-| Requests return 403 | `dsh web` is missing `--trusted-host`; the Host/Origin fence rejected them |
+| Requests return 403 | `web` was started without `--trusted-host`; the Host/Origin fence rejected them |
 | Still asked to log in | `allowedUsers` is empty, the login name is not listed, or the request did not come through tailscale serve |
 | A listed user is refused too | Wrong login name; the log line "没有自动放行…" shows the real one |
 | The config page cannot read the section | The `id` of that `cordis.patch.yml` row is not `tailnet-admin` |

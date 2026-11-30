@@ -46,12 +46,11 @@ Host 端 `lib/index.js`、Web Client 端 `lib/client.js`（经典脚本，`windo
 
 ```sh
 pnpm run build
-npx @deepseek-ai/dsh plugin --profile web add link:/path/to/dsh-tailnet-admin
+npx @deepseek-ai/dsh@alpha plugin --profile web add /path/to/dsh-tailnet-admin
 ```
 
-然后把包名写进 `~/.dsh/profiles/web/package.json` 的 `dsh.profile.bundles`（`dsh plugin add` 只做
-`pnpm add`；设置 → 插件 里"启用"一次做的是同一件事），并在
-`~/.dsh/profiles/web/cordis.patch.yml` 里给配置：
+这条命令会把包名写进 profile 的 `dsh.profile.bundles` 并装好依赖，不用再手改
+`package.json`。配置写在 `~/.dsh/profiles/web/cordis.patch.yml` 里：
 
 ```yaml
 - id: tailnet-admin
@@ -103,5 +102,4 @@ curl -s -H 'Host: dsh.example.ts.net' \
 ## 撤回
 
 这个插件不留任何持久状态，撤回就是在配置页把 `allowedUsers` 清空并保存，立刻恢复原来的登录校验，
-不需要重启。想彻底移除：从 `dsh.profile.bundles` 里删掉包名、重启，可选再
-`npx @deepseek-ai/dsh plugin --profile web remove @he0119/dsh-tailnet-admin`。
+不需要重启。想彻底移除：`npx @deepseek-ai/dsh@alpha plugin --profile web remove @he0119/dsh-tailnet-admin`，然后重启。
