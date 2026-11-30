@@ -82,3 +82,7 @@ npx @deepseek-ai/dsh@alpha plugin --profile web add @he0119/dsh-tailnet-admin
 
 构建、测试与本地验证见 [docs/development.md](docs/development.md)；实现细节见
 [docs/internals.md](docs/internals.md)；发布见 [docs/releasing.md](docs/releasing.md)。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
