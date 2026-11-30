@@ -28,21 +28,15 @@
 
 ## 安装
 
-需要 Node `^24.22.3 || >=26.13.1` 与 DSH `0.2.3-alpha.3` 及以上。
+需要 DSH `0.2.3-alpha.3` 及以上。
 
 ```sh
-npx @deepseek-ai/dsh plugin --profile web add @he0119/dsh-tailnet-admin
+npx @deepseek-ai/dsh@alpha plugin --profile web add @he0119/dsh-tailnet-admin
 ```
 
-把包名加进 profile 的 `dsh.profile.bundles`，或在 **设置 → 插件** 里启用，然后重启 DSH：
+`web` 是 profile 名，换成你在用的那个；装完重启它（`npx @deepseek-ai/dsh@alpha web`）。
 
-```json
-// ~/.dsh/profiles/web/package.json
-"dsh": { "profile": { "bundles": ["@he0119/dsh-tailnet-admin"] } }
-```
-
-服务挂在反向代理或 Tailnet 地址上时，记得给 `dsh web` 加 `--trusted-host <你的域名>`，否则请求会卡在
-Host/Origin 栅栏。
+服务挂在反向代理或 Tailnet 地址上时，记得启动 `web` 时加 `--trusted-host <你的域名>`，否则请求会卡在 Host/Origin 栅栏。
 
 ## 配置
 
@@ -78,7 +72,7 @@ Host/Origin 栅栏。
 
 | 现象 | 原因 |
 | --- | --- |
-| 请求 403 | 没给 `dsh web` 加 `--trusted-host`，Host/Origin 栅栏没过 |
+| 请求 403 | 启动时没带 `--trusted-host`，Host/Origin 栅栏没过 |
 | 仍然要登录 | `allowedUsers` 是空表、登录名不在名单里，或请求没经过 tailscale serve |
 | 名单里的人也被拒 | 登录名写错；看日志里「没有自动放行…」那行的真实登录名 |
 | 配置页读不到这一节 | `cordis.patch.yml` 里那一行的 `id` 不是 `tailnet-admin` |
