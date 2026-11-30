@@ -28,6 +28,18 @@ Host 端 `lib/index.js`、Web Client 端 `lib/client.js`（经典脚本，`windo
 `lib/` 不进 git（`.gitignore`），发布时由 `prepare` 现场编译。**因此"装进 profile 的 link 安装"依赖仓库
 目录里存在 `lib/`** —— 拉下代码先 `pnpm install` 或 `pnpm run build`。
 
+## 依赖与构建脚本
+
+`pnpm-workspace.yaml` 里那两项的原因：
+
+- `nodeLinker: hoisted`：pnpm 默认的 isolated 布局靠链接组织依赖树；这里改用扁平的真实目录，
+  依赖树与 npm 一致、便于排查，CI 与本地一致。键名只认驼峰，见上一节。
+- `minimumReleaseAgeExclude`：从 pnpm 11 起 `minimumReleaseAge` 默认 24 小时，发布当天就要跟的版本
+  得逐条放行；列的是 0.2.3-alpha.2 那一代，放够 24 小时整段删掉即可。
+
+本仓库的依赖都不带安装脚本，所以没有 `allowBuilds`。将来引入带脚本的依赖时：从 pnpm 11 起安装会
+直接失败，届时按 pnpm 打印的模板逐条放行，并写清那个依赖为什么必须在安装时跑脚本。
+
 ## 装进一个 profile 手动验证
 
 单元测试只覆盖到"钩子接对了没有"。真正的行为要在页面上看，最小路径是装进你自己的 web profile：
