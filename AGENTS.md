@@ -24,6 +24,27 @@
 提交里写一篇记录，判据见 [.agents/notes/AGENTS.md](.agents/notes/AGENTS.md)；已经有一篇记录持有该
 决策就更新它，不新建重复记录。措辞调整与纯局部实现细节豁免。
 
+## 说人话
+
+文档、提交信息、PR 描述和给维护者的报告都写清谁做什么、条件、结果；术语第一次出现先解释。不用
+「收口」「闭环」这类词代替动作，不写只表态度的句子；技术术语照 DSH 官方口径保留，不为了口语化把
+准确说法换掉。
+
+## 官方文档
+
+上游说法以官方文档站为准（<https://deepseek-harness.github.io/deepseek-harness/>，中英双语）。
+与本插件关系最近的几页：
+
+- [Web Client](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/web-client)：
+  包边界的规矩，以及页面两侧「Host 半侧 / 浏览器半侧」的叫法。
+- [客户端模块](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/client-modules)：
+  浏览器产物的经典脚本契约，以及 `dsh.client` 里 `inject` 与 `external` 的分工。
+- [客户端 Slots](https://deepseek-harness.github.io/deepseek-harness/reference/subsystems/slots)：
+  插件挂到页面上的位置怎么注册、什么时候渲染。
+- [新增设置卡片](https://deepseek-harness.github.io/deepseek-harness/reference/cookbook/adding-a-settings-card)：
+  设置卡怎么按命名空间配对两侧。
+
+本插件的设置卡在设置页里；术语跟着官方走，代码、注释、界面文案与文档同一套。
 ## 硬约束
 
 改动不得越过这几条；越过之前先在这里说清楚理由：
@@ -43,11 +64,27 @@
 
 ## 提交信息
 
-**只写这个提交做了什么、为什么这么做、有什么取舍。** 不写"按照要求"、不写"提升了健壮性"这类没有信息的
-话，也不写本次会话的过程。标题照约定式提交（`feat:` / `fix:` / `docs:` / `chore:` …），PR 标题同样 ——
-Release 日志的分组靠它（见 [docs/releasing.md](docs/releasing.md)）。
+**只写这个提交做了什么、为什么这么做、有什么取舍。** 明确不要写：
 
-## 验证清单
+- 维护者/作者本人的使用面或口述（「我完全没机会用这个东西」这类）；
+- 谁报的（「用户报的」「用户截图报的」）——把现象与量到的数字写出来就够了；
+- 演化过程（「原本是…后来改成…」）——直接写最终形态。
+
+其余规矩：
+
+- 语言按上面的「说人话」：标题和正文直接写动作与结果，不用「收口」「闭环」这类词。
+- 中文 conventional commits：`feat / fix / docs / refactor / test / build / chore`；破坏性变更加
+  `!`，并在正文单独写一段 **破坏性**（对外契约、装过旧版的人会遇到什么）。
+- **PR 标题照约定式提交写**：Release 日志的分组靠它自动补标签，标题写歪就落进「其它改动」，
+  规则表见 [docs/releasing.md](docs/releasing.md)。
+- 正文手折行，每行 ≤ 100 字符；一段一件事；一次逻辑改动一个提交，连带改动的文档与测试并入同一提交。
+- 数字只写实测值：测试条数（`tests / pass / fail / skipped`）、量出来的文件数或字节数。
+  机制细节可以引用文件与函数名，但不要复述 diff。
+- **标题一句话说完「改了什么」，不写解释性括号**。main 只走 squash，PR 标题就是 main 上那一句提交
+  主题，所以标题得自己站得住；「（补充说明）」会让它变成一句正文带脚注。要补充的东西——现象、
+  原因、量到的数字、代价——都进正文；塞不下说明这件事该**拆成两个提交或两个 PR**。
+
+## 验证（提交前必须全绿）
 
 改完至少跑这一串；涉及行为改动时再补上 [docs/development.md](docs/development.md) 里那条手动验证：
 
@@ -72,15 +109,25 @@ pnpm run build
 
 ## Git
 
-- **`main` 走 PR**：改动一律「推分支 → 开 PR → 合并」；PR 标题照约定式提交，Release 日志的分组靠它
-  （见 [docs/releasing.md](docs/releasing.md)）。`main` 上有一条启用的 `default` ruleset——禁删除、禁
-  强推、要求线性历史（`merge` 这类会留下 merge commit 的方式被拒，可用的是 squash 与 rebase），并要
-  求名为 `check` 的检查通过，那个名字就是 `.github/workflows/ci.yml` 的 job id。
-- **合并方式用 squash**：在服务端放行的两种里选 squash，main 上每个 PR 只留一笔，提交信息就是 PR
-  标题，所以分支内部怎么切、有几个提交都不影响 main 的形状。
-- **PR 小而单一**：squash 之后 main 上只剩 PR 标题，所以那个标题必须是这一笔改动的完整说明，一个 PR
-  一件事。一个分支上凑了几件事就拆成多个 PR；后面的改动依赖前面的改动时**叠成 stacked PR**（各自
-  以它前面那个分支为 base，前一个合了再把自己的 base 改回 main），不要为了少开 PR 把它们压进同一个
-  标题里。
-- **没有明确指示不合并**：推分支、开 PR、把 PR 链接与验证结果交出来是默认动作；合并这件事要等维护者
-  明说——`check` 绿了也只说明「可以合」，不说明「该我合」。
+- **main 走 PR**：服务端有一条启用的 `default` ruleset——禁删除、禁强推、要求线性历史
+  （`merge` 这类会留下 merge commit 的方式被拒）、改动必须经 PR、必须名为 `check` 的检查通过；
+  没有 bypass，管理员也绕不过，`git push origin main` 会被 `GH013` 拒掉，`--force` 更不行。
+  所以改动一律「推分支 → 开 PR → 合并」，检查名就是 `.github/workflows/ci.yml` 里的 job id
+  `check`，PR 会自动触发同一个工作流。
+- **合并方式用 squash**：ruleset 要求线性历史；仓库设置里只开了 squash 这一种合并方式，所以
+  main 上每个 PR 只留一笔，提交信息就是 PR 标题，分支内部怎么切、有几个提交都不影响 main 的
+  形状。
+- **PR 小而单一**：squash 之后 main 上只剩 PR 标题，所以那个标题必须是这一笔改动的完整说明，
+  一个 PR 一件事；凑了几件事就拆成多个 PR，后面的改动依赖前面的改动时**叠成 stacked PR**
+  （各自以它前面那个分支为 base，前一个合了再把自己的 base 改回 main），不要为了少开 PR 把它们
+  压进同一个标题里。
+- **PR 标题按约定式提交写**：`.github/workflows/autolabeler.yml` 按 PR 标题给 PR 打标签，
+  Release 日志的分组（`.github/release.yml`）只认标签，所以标题要是 `feat: …` / `fix: …`
+  这种形状。
+- **没有明确指示不合并**：推分支、开 PR、把 PR 链接与验证结果交出来是默认动作；合并这件事要等
+  维护者明说——`check` 绿了也只说明「可以合」，不说明「该我合」。
+- **分支名带类型前缀**：`fix/…`、`chore/…`、`docs/…` 这种，前缀用这个分支最终要合的那个提交
+  的类型。
+- **改写历史前先留一个备份 ref**，并在报告里给出新旧 sha 的对应关系，以及「树有没有变化」的
+  核对方式。
+- 发布只由 `v` 开头的标签触发，见 [发布流程](docs/releasing.md)。
