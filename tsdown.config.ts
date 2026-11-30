@@ -11,7 +11,7 @@
  * 只随 monorepo 发布，仓库之外 import 不到，因此这里复刻最小的那一份。
  *
  * 两端约定：客户端只 require 平台基线模块（`react` / `react/jsx-runtime` 与官方控件库
- * `@deepseek-ai/dsh-client-ui-primitives`），其余（本插件自己的代码）全部内联。客户端模块系统只服务
+ * `@deepseek-ai/dsh-client-ui-primitives/client`），其余（本插件自己的代码）全部内联。客户端模块系统只服务
  * `<包名>/client.js` 这一条经典脚本，没有旁挂 `.css` 的路由，所以样式表在这里编译成文本内联进产物。
  */
 import { readFileSync } from 'node:fs'
@@ -33,7 +33,7 @@ const ROOT = process.cwd()
 const CLIENT_EXTERNALS = [
   'react',
   'react/jsx-runtime',
-  '@deepseek-ai/dsh-client-ui-primitives',
+  '@deepseek-ai/dsh-client-ui-primitives/client',
 ] as const
 
 /** `?inline` 的虚拟模块前缀；结尾不能是 `.css`，否则会撞上 tsdown 自己的 CSS 管线。 */

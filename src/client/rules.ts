@@ -14,7 +14,7 @@
  * @module dsh-tailnet-admin/client/rules
  */
 
-import type { SettingsFieldSpec } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { SettingsFieldSpec } from '@deepseek-ai/dsh-client-ui-primitives/client'
 
 /**
  * 一条登录名是不是名单能真的用上的写法。

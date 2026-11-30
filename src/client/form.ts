@@ -14,13 +14,13 @@
  * @module dsh-tailnet-admin/client/form
  */
 
-import { SettingsFormModel } from '@deepseek-ai/dsh-client-ui-primitives'
+import { SettingsFormModel } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type {
   SettingsFieldState,
   SettingsFormActions,
   SettingsFormScope,
   SettingsFormShell,
-} from '@deepseek-ai/dsh-client-ui-primitives'
+} from '@deepseek-ai/dsh-client-ui-primitives/client'
 
 import { allowedUsersField } from './rules.ts'
 
