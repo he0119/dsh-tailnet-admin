@@ -21,7 +21,7 @@ Host 端 `lib/index.js`、Web Client 端 `lib/client.js`（经典脚本，`windo
 包管理器是 pnpm，版本由 `package.json` 的 `packageManager` 钉在 `pnpm@12.23.0`，经 corepack 生效。
 两个与本仓库有关的坑：
 
-- **pnpm 12 读 `pnpm-workspace.yaml` 里的 camelCase 键**。写成 `node-linker` 会被忽略并打一条 WARN，
+- **从 pnpm 11 起，`pnpm-workspace.yaml` 只认 camelCase 键**。写成 `node-linker` 会被忽略并打一条 WARN，
   布局仍走 isolated；本仓库写的是 `nodeLinker: hoisted`。
 - `pnpm install` 会跑 `prepare`。所以"改了 `src` 却看到旧行为"通常只是没重新构建，`pnpm run build` 一下。
 
