@@ -18,15 +18,27 @@ Host 端 `lib/index.js`、Web Client 端 `lib/client.js`（经典脚本，`windo
 `src/client/` 要先构建再测。客户端那半侧的样式表在 `src/client/styles.css`，构建时被内联进产物 ——
 客户端模块系统没有旁挂 `.css` 的路由。
 
-包管理器是 pnpm，版本由 `package.json` 的 `packageManager` 钉在 `pnpm@12.6.0`，经 corepack 生效。
+包管理器是 pnpm，版本由 `package.json` 的 `packageManager` 钉在 `pnpm@12.23.0`，经 corepack 生效。
 两个与本仓库有关的坑：
 
-- **pnpm 12 读 `pnpm-workspace.yaml` 里的 camelCase 键**。写成 `node-linker` 会被忽略并打一条 WARN，
+- **从 pnpm 11 起，`pnpm-workspace.yaml` 只认 camelCase 键**。写成 `node-linker` 会被忽略并打一条 WARN，
   布局仍走 isolated；本仓库写的是 `nodeLinker: hoisted`。
 - `pnpm install` 会跑 `prepare`。所以"改了 `src` 却看到旧行为"通常只是没重新构建，`pnpm run build` 一下。
 
 `lib/` 不进 git（`.gitignore`），发布时由 `prepare` 现场编译。**因此"装进 profile 的 link 安装"依赖仓库
 目录里存在 `lib/`** —— 拉下代码先 `pnpm install` 或 `pnpm run build`。
+
+## 依赖与构建脚本
+
+`pnpm-workspace.yaml` 里那两项的原因：
+
+- `nodeLinker: hoisted`：pnpm 默认的 isolated 布局靠链接组织依赖树；这里改用扁平的真实目录，
+  依赖树与 npm 一致、便于排查，CI 与本地一致。键名只认驼峰，见上一节。
+- `minimumReleaseAgeExclude`：从 pnpm 11 起 `minimumReleaseAge` 默认 24 小时，发布当天就要跟的版本
+  得逐条放行；列的是 0.2.3-alpha.2 那一代，放够 24 小时整段删掉即可。
+
+本仓库的依赖都不带安装脚本，所以没有 `allowBuilds`。将来引入带脚本的依赖时：从 pnpm 11 起安装会
+直接失败，届时按 pnpm 打印的模板逐条放行，并写清那个依赖为什么必须在安装时跑脚本。
 
 ## 装进一个 profile 手动验证
 

@@ -30,7 +30,7 @@ authentication. Ordinary browser tabs are unaffected.
 
 ## Install
 
-Requires Node `^22.19.0 || >=24.0.0` and DSH `0.2.3-alpha.3` or newer.
+Requires Node `^24.22.3 || >=26.13.1` and DSH `0.2.3-alpha.3` or newer.
 
 ```sh
 npx @deepseek-ai/dsh plugin --profile web add @he0119/dsh-tailnet-admin

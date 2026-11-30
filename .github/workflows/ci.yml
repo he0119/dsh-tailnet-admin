@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           # 跟官方 DSH 的 engines 下限一致，确保插件不会无意中依赖更高版本的 Node。
-          node-version: 22.19.0
+          node-version: 24.22.3
           cache: pnpm
       # 本仓库没有编译型依赖；安装带来 typescript、tsdown（它依赖的 rolldown 是预编译分发的平台绑定，
       # 不在本机编译）与 @deepseek-ai/* 的类型声明。装完 pnpm 会跑 prepare，于是 lib/ 里的宿主单文件、
