@@ -30,6 +30,14 @@ export interface FakeHost {
   dispose(): void
 }
 
+/**
+ * 连接插件在 DSH 0.4 里注册的服务键名。
+ *
+ * 嵌套服务的键名用冒号（`connection:authentication`），属性访问仍是 `connection.authentication`。假宿主
+ * 按整个键名匹配，写错一个字符就等不到回调——与宿主"有一个依赖没到位就不回调"的行为一致。
+ */
+const CONNECTION_KEYS: readonly string[] = ['connection', 'connection:authentication']
+
 /** 事件监听器的宽松形状：假宿主只负责把参数原样递下去。 */
 type AnyListener = (...args: any[]) => void
 
@@ -83,7 +91,7 @@ export function createFakeHost(options: { connection?: HostConnection } = {}): F
         connection,
         on: () => undefined,
         effect,
-      }, (deps) => deps.includes('connection'))
+      }, (deps) => deps.includes('connection') && deps.every((dep) => CONNECTION_KEYS.includes(dep)))
     },
     provideWebServer(): void {
       provide({
