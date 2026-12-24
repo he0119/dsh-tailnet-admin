@@ -168,9 +168,10 @@ export function createFakeAuthentication(): FakeAuthentication {
     get revoked(): number {
       return revoked
     },
-    register(provider: AuthenticationProviderLike): () => Promise<void> {
+    register(provider: AuthenticationProviderLike): () => void {
       providers.push(provider)
-      return async (): Promise<void> => {
+      // 与真实宿主一致：清理是同步的，撤销函数返回 undefined 而不是 Promise（宿主的类型写的是 Promise）。
+      return (): void => {
         revoked += 1
         const index = providers.indexOf(provider)
         if (index !== -1) providers.splice(index, 1)
