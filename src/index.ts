@@ -41,12 +41,13 @@ interface Admission {
 /**
  * 安装按 Tailscale 身份放行的那一层。
  *
- * 放在 `ctx.inject` 里而不是 `apply` 的第一行：`connection` 与 `connection.authentication` 由别的
+ * 放在 `ctx.inject` 里而不是 `apply` 的第一行：`connection` 与 `connection:authentication` 由别的
  * 插件提供，加载顺序不保证；inject 会在它们可用时回调。回调可能被执行不止一次（服务重建会重放），
  * 幂等由 connection-auth.ts 的引用计数负责，这里只是"每次回调都重新拿一次当前的服务"。
  *
- * 两个依赖都写进 inject：`connection.authentication` 是连接插件挂的嵌套服务，Cordis 4.2 起未声明的
- * 属性读取会直接抛 `cannot get property ... without inject`，不能只按属性链读。
+ * 两个依赖都写进 inject：`connection:authentication` 是连接插件挂的嵌套服务（DSH 0.4 起键名用冒号，
+ * 属性访问仍写 `connection.authentication`），Cordis 4.2 起未声明的属性读取会直接抛
+ * `cannot get property ... without inject`，不能只按属性链读。
  *
  * `sync()` 是唯一的写入口，两处调用它：拿到 connection 时（此时名单可能已经非空）与配置更新时；
  * 作用域销毁由 inject 回调里登记的清理函数直接还原。名单为空就是"不做事"：没有安装就什么都不用做，
@@ -87,7 +88,7 @@ function installUserAllowlist(ctx: HostContext, config: PluginConfig | undefined
       : '连接鉴权此前已由本插件注册过，这次只加了引用计数')
   }
 
-  ctx.inject(['connection', 'connection.authentication'], (connectionCtx: ConnectionContext) => {
+  ctx.inject(['connection', 'connection:authentication'], (connectionCtx: ConnectionContext) => {
     connection = connectionCtx.connection
     sync()
     connectionCtx.effect?.(() => () => {

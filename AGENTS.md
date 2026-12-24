@@ -52,7 +52,7 @@
 1. **认证边界默认不做事。** `allowedUsers` 默认空表，也就是不碰认证。空名单是"不做事"，不是
    "拒绝所有人"——别把一个手滑变成全员被挡。
 2. **不动 Host/Origin 栅栏。** 认证那层可以按名单放行：向宿主的
-   `connection.authentication.register` 注册校验器（要求 DSH `0.2.3-alpha.2` 及以上）；栅栏那层
+   `connection.authentication.register` 注册校验器（要求 DSH `0.4.0-alpha.1` 及以上）；栅栏那层
    （`isTrustedApiRequest` / `trustedHosts`）不许碰，也不许在文档里暗示它可以放宽。
 3. **名单只做精确匹配。** `allowedUsers` 在 schema 层是 `z.array(String)`，判断是「转小写后整串相等」；
    不许加通配符、后缀、正则或显示名匹配。登录名只接受可打印 ASCII（Tailscale 对非 ASCII 值做 RFC2047

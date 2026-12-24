@@ -35,7 +35,7 @@ Host 端 `lib/index.js`、Web Client 端 `lib/client.js`（经典脚本，`windo
 - `nodeLinker: hoisted`：pnpm 默认的 isolated 布局靠链接组织依赖树；这里改用扁平的真实目录，
   依赖树与 npm 一致、便于排查，CI 与本地一致。键名只认驼峰，见上一节。
 - `minimumReleaseAgeExclude`：从 pnpm 11 起 `minimumReleaseAge` 默认 24 小时，发布当天就要跟的版本
-  得逐条放行；列的是 0.2.3-alpha.2 那一代，放够 24 小时整段删掉即可。
+  得逐条放行；列的是 0.4.0-alpha.1 那一代，放够 24 小时整段删掉即可。
 
 本仓库的依赖都不带安装脚本，所以没有 `allowBuilds`。将来引入带脚本的依赖时：从 pnpm 11 起安装会
 直接失败，届时按 pnpm 打印的模板逐条放行，并写清那个依赖为什么必须在安装时跑脚本。
