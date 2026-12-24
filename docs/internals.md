@@ -41,6 +41,8 @@
 **宿主会重放**
 
 - [apply 会跑不止一次，替换要记引用计数](../.agents/notes/implemented/bug-fix/2026-09-30-apply-runs-more-than-once.md)。
+- [撤销注册不能假定宿主返回 Promise](../.agents/notes/implemented/bug-fix/2026-12-24-revoke-returns-undefined.md)：
+  否则清空名单后再填回去不会重新注册，要重启才恢复。
 
 **插件列表里那一行**
 

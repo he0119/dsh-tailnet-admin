@@ -22,8 +22,13 @@ export interface AuthenticationProviderLike {
 
 /** `connection.authentication` 里本模块用到的部分。 */
 export interface ConnectionAuthenticationLike {
-  /** 追加一个校验器；返回撤销函数，调用方的作用域销毁时也会撤销。 */
-  register(provider: AuthenticationProviderLike): () => Promise<void>
+  /**
+   * 追加一个校验器；返回撤销函数，调用方的作用域销毁时也会撤销。
+   *
+   * 宿主的类型写的是返回 Promise，但清理本身是同步的时候，Cordis 的撤销函数实际返回 `undefined`，
+   * 所以两种都要接得住。
+   */
+  register(provider: AuthenticationProviderLike): () => Promise<void> | void
 }
 
 /** `connection` 服务里本模块用到的部分。 */
@@ -56,7 +61,7 @@ interface AdmissionEntry {
   onNotAllowed?: (login: string) => void
   /** 已经报过「名单外」的登录名：一个用户只写一行日志，免得被反复请求刷屏。 */
   reported: Set<string>
-  dispose: () => Promise<void>
+  dispose: () => Promise<void> | void
 }
 
 const INSTALLS = new WeakMap<ConnectionAuthenticationLike, AdmissionEntry>()
@@ -129,8 +134,9 @@ function handle(authentication: ConnectionAuthenticationLike, registered: boolea
       entry.refs -= 1
       if (entry.refs > 0) return
       INSTALLS.delete(authentication)
-      // 撤销是异步的（作用域清理可能排队），这里不阻塞调用方；失败也只影响下一次鉴权。
-      void entry.dispose().catch(() => {})
+      // 撤销函数可能返回 undefined、Promise，也可能直接抛错；包一层 async 三种都接得住。函数体当场执行，
+      // 所以同步的撤销立刻生效。这里绝不能抛：抛了调用方就清不掉手里的句柄，之后再填名单不会重新注册。
+      void (async () => entry.dispose())().catch(() => {})
     },
   }
 }
